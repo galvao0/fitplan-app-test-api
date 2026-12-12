@@ -29,10 +29,11 @@ const shapes: Record<string, string> = {
     '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
   calendar:
     '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
-  chart: '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
+  chart:
+    '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   repeat:
-    '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'
+    '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
 };
 
 @Component({
@@ -49,7 +50,7 @@ const shapes: Record<string, string> = {
     aria-hidden="true"
     [innerHTML]="markup()"
   ></svg>`,
-  styles: ':host { display: inline-flex; flex: none; }'
+  styles: ':host { display: inline-flex; flex: none; }',
 })
 export class IconComponent {
   private readonly sanitizer = inject(DomSanitizer);
@@ -57,6 +58,6 @@ export class IconComponent {
   readonly name = input.required<string>();
   readonly size = input(18);
   readonly markup = computed(() =>
-    this.sanitizer.bypassSecurityTrustHtml(shapes[this.name()] ?? '')
+    this.sanitizer.bypassSecurityTrustHtml(shapes[this.name()] ?? ''),
   );
 }

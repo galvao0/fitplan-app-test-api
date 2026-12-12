@@ -29,11 +29,11 @@ import { WorkoutFormComponent } from '../workout-form/workout-form.component';
     LoadingComponent,
     CoverComponent,
     IconComponent,
-    WorkoutFormComponent
+    WorkoutFormComponent,
   ],
   templateUrl: './workout-list.component.html',
   styleUrl: './workout-list.component.scss',
-  host: { '(document:click)': 'openMenu.set(null)' }
+  host: { '(document:click)': 'openMenu.set(null)' },
 })
 export class WorkoutListComponent implements OnInit {
   private readonly workouts = inject(WorkoutService);
@@ -52,7 +52,9 @@ export class WorkoutListComponent implements OnInit {
 
   readonly visible = computed(() => {
     const text = this.term().trim().toLowerCase();
-    return text ? this.items().filter((item) => item.Name.toLowerCase().includes(text)) : this.items();
+    return text
+      ? this.items().filter((item) => item.Name.toLowerCase().includes(text))
+      : this.items();
   });
 
   ngOnInit(): void {
@@ -71,7 +73,7 @@ export class WorkoutListComponent implements OnInit {
         this.items.set(response.data ?? []);
         this.status.set('ready');
       },
-      error: () => this.status.set('error')
+      error: () => this.status.set('error'),
     });
   }
 
@@ -116,7 +118,7 @@ export class WorkoutListComponent implements OnInit {
       error: (err) => {
         this.removeBusy.set(false);
         this.toast.error(readError(err, 'Não foi possível excluir o treino.'));
-      }
+      },
     });
   }
 }

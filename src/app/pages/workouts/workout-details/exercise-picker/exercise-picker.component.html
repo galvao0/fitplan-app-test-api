@@ -1,7 +1,12 @@
 <app-modal title="Adicionar exercício" [wide]="true" (closed)="closed.emit()">
   <label class="search">
     <app-icon name="search" [size]="16" />
-    <input type="search" placeholder="Buscar exercício por nome" aria-label="Buscar exercício por nome" (input)="onSearch($event)" />
+    <input
+      type="search"
+      placeholder="Buscar exercício por nome"
+      aria-label="Buscar exercício por nome"
+      (input)="onSearch($event)"
+    />
   </label>
 
   @switch (status()) {
@@ -18,7 +23,13 @@
       @if (items().length === 0) {
         <div class="notice">
           <p>Nenhum exercício cadastrado.</p>
-          <a class="btn btn-primary" routerLink="/exercises" [queryParams]="{ new: 1 }" (click)="closed.emit()">Criar exercício</a>
+          <a
+            class="btn btn-primary"
+            routerLink="/exercises"
+            [queryParams]="{ new: 1 }"
+            (click)="closed.emit()"
+            >Criar exercício</a
+          >
         </div>
       } @else if (visible().length === 0) {
         <div class="notice"><p>Nenhum exercício corresponde à busca.</p></div>
@@ -28,12 +39,19 @@
             <li class="item">
               <div class="info">
                 <strong>{{ item.Name }}</strong>
-                <span>{{ item.Weight }} kg, {{ item.Sets }} séries de {{ item.Reps }} repetições</span>
+                <span
+                  >{{ item.Weight }} kg, {{ item.Sets }} séries de {{ item.Reps }} repetições</span
+                >
               </div>
               @if (isAttached(item.ID)) {
                 <span class="done"><app-icon name="check" [size]="16" />Adicionado</span>
               } @else {
-                <button class="btn" type="button" [disabled]="busyId() !== null" (click)="add(item)">
+                <button
+                  class="btn"
+                  type="button"
+                  [disabled]="busyId() !== null"
+                  (click)="add(item)"
+                >
                   @if (busyId() === item.ID) {
                     Adicionando...
                   } @else {

@@ -10,7 +10,7 @@ import { readError } from '../../../core/utils/http-error';
   selector: 'app-workout-form',
   imports: [ReactiveFormsModule],
   templateUrl: './workout-form.component.html',
-  styleUrl: './workout-form.component.scss'
+  styleUrl: './workout-form.component.scss',
 })
 export class WorkoutFormComponent implements OnInit {
   private readonly builder = inject(FormBuilder);
@@ -26,7 +26,7 @@ export class WorkoutFormComponent implements OnInit {
 
   readonly form = this.builder.nonNullable.group({
     name: ['', [Validators.required, notBlank, Validators.maxLength(100)]],
-    image: ['', [optionalHttpUrl]]
+    image: ['', [optionalHttpUrl]],
   });
 
   ngOnInit(): void {
@@ -44,9 +44,7 @@ export class WorkoutFormComponent implements OnInit {
     const raw = this.form.getRawValue();
     const body: WorkoutRequest = { name: raw.name.trim(), image: raw.image.trim() };
     const current = this.workout();
-    const request = current
-      ? this.workouts.update(current.ID, body)
-      : this.workouts.create(body);
+    const request = current ? this.workouts.update(current.ID, body) : this.workouts.create(body);
 
     this.busy.set(true);
     request.subscribe({
@@ -58,7 +56,7 @@ export class WorkoutFormComponent implements OnInit {
       error: (err) => {
         this.busy.set(false);
         this.toast.error(readError(err, 'Não foi possível salvar o treino.'));
-      }
+      },
     });
   }
 }

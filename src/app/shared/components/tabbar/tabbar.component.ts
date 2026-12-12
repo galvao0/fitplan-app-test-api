@@ -6,12 +6,12 @@ import { IconComponent } from '../icon/icon.component';
   selector: 'app-tabbar',
   imports: [RouterLink, RouterLinkActive, IconComponent],
   templateUrl: './tabbar.component.html',
-  styleUrl: './tabbar.component.scss'
+  styleUrl: './tabbar.component.scss',
 })
 export class TabbarComponent {
   readonly tabs = [
     { path: '/dashboard', label: 'Início', icon: 'dashboard' },
     { path: '/workouts', label: 'Treinos', icon: 'clipboard' },
-    { path: '/exercises', label: 'Exercícios', icon: 'dumbbell' }
+    { path: '/exercises', label: 'Exercícios', icon: 'dumbbell' },
   ];
 }

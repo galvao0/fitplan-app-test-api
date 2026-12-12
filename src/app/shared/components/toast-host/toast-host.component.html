@@ -3,7 +3,12 @@
     <div class="toast" [class.error]="toast.kind === 'error'">
       <app-icon [name]="toast.kind === 'error' ? 'alert' : 'check'" [size]="16" />
       <span>{{ toast.text }}</span>
-      <button class="btn-icon" type="button" aria-label="Dispensar" (click)="toasts.dismiss(toast.id)">
+      <button
+        class="btn-icon"
+        type="button"
+        aria-label="Dispensar"
+        (click)="toasts.dismiss(toast.id)"
+      >
         <app-icon name="x" [size]="14" />
       </button>
     </div>

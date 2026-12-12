@@ -29,10 +29,10 @@ import { ExercisePickerComponent } from './exercise-picker/exercise-picker.compo
     ModalComponent,
     ConfirmDialogComponent,
     WorkoutFormComponent,
-    ExercisePickerComponent
+    ExercisePickerComponent,
   ],
   templateUrl: './workout-details.component.html',
-  styleUrl: './workout-details.component.scss'
+  styleUrl: './workout-details.component.scss',
 })
 export class WorkoutDetailsComponent implements OnInit {
   private readonly workouts = inject(WorkoutService);
@@ -72,7 +72,7 @@ export class WorkoutDetailsComponent implements OnInit {
         this.workout.set(response.data);
         this.status.set('ready');
       },
-      error: () => this.status.set('error')
+      error: () => this.status.set('error'),
     });
   }
 
@@ -96,7 +96,7 @@ export class WorkoutDetailsComponent implements OnInit {
       error: (err) => {
         this.removeBusy.set(false);
         this.toast.error(readError(err, 'Não foi possível excluir o treino.'));
-      }
+      },
     });
   }
 }

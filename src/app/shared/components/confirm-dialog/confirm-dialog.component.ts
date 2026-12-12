@@ -5,7 +5,7 @@ import { ModalComponent } from '../modal/modal.component';
   selector: 'app-confirm-dialog',
   imports: [ModalComponent],
   templateUrl: './confirm-dialog.component.html',
-  styleUrl: './confirm-dialog.component.scss'
+  styleUrl: './confirm-dialog.component.scss',
 })
 export class ConfirmDialogComponent {
   readonly title = input.required<string>();

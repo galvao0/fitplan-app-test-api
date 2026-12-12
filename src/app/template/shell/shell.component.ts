@@ -8,6 +8,6 @@ import { ToastHostComponent } from '../../shared/components/toast-host/toast-hos
   selector: 'app-shell',
   imports: [RouterOutlet, TabbarComponent, ToastHostComponent, IconComponent],
   templateUrl: './shell.component.html',
-  styleUrl: './shell.component.scss'
+  styleUrl: './shell.component.scss',
 })
 export class ShellComponent {}

@@ -32,7 +32,10 @@ body {
 body {
   background: #e3e8f2;
   color: var(--ink);
-  font: 400 15px/1.5 'Inter', system-ui, sans-serif;
+  font:
+    400 15px/1.5 'Inter',
+    system-ui,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }

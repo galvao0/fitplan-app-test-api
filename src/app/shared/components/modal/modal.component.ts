@@ -6,7 +6,7 @@ import { IconComponent } from '../icon/icon.component';
   imports: [IconComponent],
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss',
-  host: { '(document:keydown.escape)': 'closed.emit()' }
+  host: { '(document:keydown.escape)': 'closed.emit()' },
 })
 export class ModalComponent {
   readonly title = input.required<string>();

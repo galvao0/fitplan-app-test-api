@@ -10,7 +10,7 @@ import { readError } from '../../../core/utils/http-error';
   selector: 'app-exercise-form',
   imports: [ReactiveFormsModule],
   templateUrl: './exercise-form.component.html',
-  styleUrl: './exercise-form.component.scss'
+  styleUrl: './exercise-form.component.scss',
 })
 export class ExerciseFormComponent implements OnInit {
   private readonly builder = inject(FormBuilder);
@@ -28,7 +28,7 @@ export class ExerciseFormComponent implements OnInit {
     name: ['', [Validators.required, notBlank, Validators.maxLength(100)]],
     weight: [0, [Validators.required, Validators.min(0), integer]],
     sets: [3, [Validators.required, Validators.min(0), Validators.max(65535), integer]],
-    reps: [12, [Validators.required, Validators.min(0), Validators.max(65535), integer]]
+    reps: [12, [Validators.required, Validators.min(0), Validators.max(65535), integer]],
   });
 
   ngOnInit(): void {
@@ -38,7 +38,7 @@ export class ExerciseFormComponent implements OnInit {
         name: current.Name,
         weight: current.Weight,
         sets: current.Sets,
-        reps: current.Reps
+        reps: current.Reps,
       });
     }
   }
@@ -53,12 +53,10 @@ export class ExerciseFormComponent implements OnInit {
       name: raw.name.trim(),
       weight: Number(raw.weight),
       reps: Number(raw.reps),
-      sets: Number(raw.sets)
+      sets: Number(raw.sets),
     };
     const current = this.exercise();
-    const request = current
-      ? this.exercises.update(current.ID, body)
-      : this.exercises.create(body);
+    const request = current ? this.exercises.update(current.ID, body) : this.exercises.create(body);
 
     this.busy.set(true);
     request.subscribe({
@@ -70,7 +68,7 @@ export class ExerciseFormComponent implements OnInit {
       error: (err) => {
         this.busy.set(false);
         this.toast.error(readError(err, 'Não foi possível salvar o exercício.'));
-      }
+      },
     });
   }
 }
