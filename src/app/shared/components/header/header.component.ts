@@ -6,7 +6,7 @@ import { IconComponent } from '../icon/icon.component';
   selector: 'app-header',
   imports: [RouterLink, IconComponent],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
   readonly title = input.required<string>();

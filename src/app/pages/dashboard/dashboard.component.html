@@ -6,7 +6,12 @@
       <app-loading label="Carregando dados" />
     }
     @case ('error') {
-      <app-empty-state icon="alert" tone="error" title="Não foi possível carregar" text="Verifique se a API está em execução e tente novamente.">
+      <app-empty-state
+        icon="alert"
+        tone="error"
+        title="Não foi possível carregar"
+        text="Verifique se a API está em execução e tente novamente."
+      >
         <button class="btn" type="button" (click)="load()">Tentar novamente</button>
       </app-empty-state>
     }
@@ -36,7 +41,10 @@
                 <div class="thumb"><app-cover [src]="item.Image" [alt]="item.Name" /></div>
                 <div class="info">
                   <a class="stretch" [routerLink]="['/workouts', item.ID]">{{ item.Name }}</a>
-                  <span>{{ count(item) | plural: 'exercício' : 'exercícios' }}, criado em {{ item.CreatedAt | date: 'dd/MM/yyyy' }}</span>
+                  <span
+                    >{{ count(item) | plural: 'exercício' : 'exercícios' }}, criado em
+                    {{ item.CreatedAt | date: 'dd/MM/yyyy' }}</span
+                  >
                 </div>
                 <app-icon name="chevron" [size]="18" />
               </li>
@@ -55,7 +63,9 @@
           </li>
           <li class="row quick">
             <app-icon name="plus" />
-            <a class="stretch" routerLink="/exercises" [queryParams]="{ new: 1 }">Criar exercício</a>
+            <a class="stretch" routerLink="/exercises" [queryParams]="{ new: 1 }"
+              >Criar exercício</a
+            >
             <app-icon name="chevron" [size]="18" />
           </li>
           <li class="row quick">

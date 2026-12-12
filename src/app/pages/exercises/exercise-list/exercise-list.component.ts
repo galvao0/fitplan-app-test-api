@@ -24,10 +24,10 @@ import { ExerciseFormComponent } from '../exercise-form/exercise-form.component'
     EmptyStateComponent,
     LoadingComponent,
     IconComponent,
-    ExerciseFormComponent
+    ExerciseFormComponent,
   ],
   templateUrl: './exercise-list.component.html',
-  styleUrl: './exercise-list.component.scss'
+  styleUrl: './exercise-list.component.scss',
 })
 export class ExerciseListComponent implements OnInit {
   private readonly exercises = inject(ExerciseService);
@@ -44,7 +44,9 @@ export class ExerciseListComponent implements OnInit {
 
   readonly visible = computed(() => {
     const text = this.term().trim().toLowerCase();
-    return text ? this.items().filter((item) => item.Name.toLowerCase().includes(text)) : this.items();
+    return text
+      ? this.items().filter((item) => item.Name.toLowerCase().includes(text))
+      : this.items();
   });
 
   ngOnInit(): void {
@@ -63,7 +65,7 @@ export class ExerciseListComponent implements OnInit {
         this.items.set(response.data ?? []);
         this.status.set('ready');
       },
-      error: () => this.status.set('error')
+      error: () => this.status.set('error'),
     });
   }
 
@@ -103,7 +105,7 @@ export class ExerciseListComponent implements OnInit {
       error: (err) => {
         this.removeBusy.set(false);
         this.toast.error(readError(err, 'Não foi possível excluir o exercício.'));
-      }
+      },
     });
   }
 }

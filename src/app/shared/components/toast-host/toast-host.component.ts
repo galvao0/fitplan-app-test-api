@@ -6,7 +6,7 @@ import { IconComponent } from '../icon/icon.component';
   selector: 'app-toast-host',
   imports: [IconComponent],
   templateUrl: './toast-host.component.html',
-  styleUrl: './toast-host.component.scss'
+  styleUrl: './toast-host.component.scss',
 })
 export class ToastHostComponent {
   readonly toasts = inject(ToastService);

@@ -14,7 +14,7 @@ import { ModalComponent } from '../../../../shared/components/modal/modal.compon
   selector: 'app-exercise-picker',
   imports: [RouterLink, ModalComponent, LoadingComponent, IconComponent],
   templateUrl: './exercise-picker.component.html',
-  styleUrl: './exercise-picker.component.scss'
+  styleUrl: './exercise-picker.component.scss',
 })
 export class ExercisePickerComponent implements OnInit {
   private readonly exercises = inject(ExerciseService);
@@ -33,7 +33,9 @@ export class ExercisePickerComponent implements OnInit {
 
   readonly visible = computed(() => {
     const text = this.term().trim().toLowerCase();
-    return text ? this.items().filter((item) => item.Name.toLowerCase().includes(text)) : this.items();
+    return text
+      ? this.items().filter((item) => item.Name.toLowerCase().includes(text))
+      : this.items();
   });
 
   ngOnInit(): void {
@@ -47,7 +49,7 @@ export class ExercisePickerComponent implements OnInit {
         this.items.set(response.data ?? []);
         this.status.set('ready');
       },
-      error: () => this.status.set('error')
+      error: () => this.status.set('error'),
     });
   }
 
@@ -73,7 +75,7 @@ export class ExercisePickerComponent implements OnInit {
       error: (err) => {
         this.busyId.set(null);
         this.toast.error(readError(err, 'Não foi possível adicionar o exercício.'));
-      }
+      },
     });
   }
 }

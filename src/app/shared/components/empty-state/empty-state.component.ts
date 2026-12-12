@@ -5,7 +5,7 @@ import { IconComponent } from '../icon/icon.component';
   selector: 'app-empty-state',
   imports: [IconComponent],
   templateUrl: './empty-state.component.html',
-  styleUrl: './empty-state.component.scss'
+  styleUrl: './empty-state.component.scss',
 })
 export class EmptyStateComponent {
   readonly icon = input('layers');

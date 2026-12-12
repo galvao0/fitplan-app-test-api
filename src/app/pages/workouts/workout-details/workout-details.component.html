@@ -6,7 +6,12 @@
       <app-loading label="Carregando treino" />
     }
     @case ('error') {
-      <app-empty-state icon="alert" tone="error" title="Não foi possível carregar o treino" text="O treino pode não existir mais ou a API está indisponível.">
+      <app-empty-state
+        icon="alert"
+        tone="error"
+        title="Não foi possível carregar o treino"
+        text="O treino pode não existir mais ou a API está indisponível."
+      >
         <button class="btn" type="button" (click)="load()">Tentar novamente</button>
         <a class="btn" routerLink="/workouts">Voltar para treinos</a>
       </app-empty-state>
@@ -69,7 +74,11 @@
 
         @if (editOpen()) {
           <app-modal title="Editar treino" (closed)="editOpen.set(false)">
-            <app-workout-form [workout]="current" (saved)="onEdited()" (cancelled)="editOpen.set(false)" />
+            <app-workout-form
+              [workout]="current"
+              (saved)="onEdited()"
+              (cancelled)="editOpen.set(false)"
+            />
           </app-modal>
         }
 
@@ -85,7 +94,9 @@
         @if (removeOpen()) {
           <app-confirm-dialog
             title="Excluir treino"
-            [message]="'O treino ' + current.Name + ' será excluído. Essa ação não pode ser desfeita.'"
+            [message]="
+              'O treino ' + current.Name + ' será excluído. Essa ação não pode ser desfeita.'
+            "
             [busy]="removeBusy()"
             (confirmed)="confirmRemove()"
             (cancelled)="removeOpen.set(false)"

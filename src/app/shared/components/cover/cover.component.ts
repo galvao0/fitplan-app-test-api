@@ -5,7 +5,7 @@ import { IconComponent } from '../icon/icon.component';
   selector: 'app-cover',
   imports: [IconComponent],
   templateUrl: './cover.component.html',
-  styleUrl: './cover.component.scss'
+  styleUrl: './cover.component.scss',
 })
 export class CoverComponent {
   readonly src = input<string | null | undefined>('');

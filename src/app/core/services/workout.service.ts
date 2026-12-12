@@ -34,7 +34,7 @@ export class WorkoutService {
   attachExercise(workoutId: number, exerciseId: number): Observable<ApiResponse<unknown>> {
     return this.http.post<ApiResponse<unknown>>(
       `${this.itemUrl}/${workoutId}/exercise/${exerciseId}`,
-      {}
+      {},
     );
   }
 }

@@ -24,10 +24,10 @@ import { PluralPipe } from '../../shared/pipes/plural.pipe';
     LoadingComponent,
     EmptyStateComponent,
     CoverComponent,
-    IconComponent
+    IconComponent,
   ],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss'
+  styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent implements OnInit {
   private readonly workouts = inject(WorkoutService);
@@ -41,7 +41,7 @@ export class DashboardComponent implements OnInit {
   readonly recent = computed(() =>
     [...this.workoutList()]
       .sort((a, b) => new Date(b.CreatedAt).getTime() - new Date(a.CreatedAt).getTime())
-      .slice(0, 5)
+      .slice(0, 5),
   );
 
   ngOnInit(): void {
@@ -52,14 +52,14 @@ export class DashboardComponent implements OnInit {
     this.status.set('loading');
     forkJoin({
       workouts: this.workouts.findAll(),
-      exercises: this.exercises.findAll()
+      exercises: this.exercises.findAll(),
     }).subscribe({
       next: ({ workouts, exercises }) => {
         this.workoutList.set(workouts.data ?? []);
         this.exerciseList.set(exercises.data ?? []);
         this.status.set('ready');
       },
-      error: () => this.status.set('error')
+      error: () => this.status.set('error'),
     });
   }
 }

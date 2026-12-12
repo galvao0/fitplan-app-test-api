@@ -10,20 +10,33 @@
       <app-loading label="Carregando treinos" />
     }
     @case ('error') {
-      <app-empty-state icon="alert" tone="error" title="Não foi possível carregar os treinos" text="Verifique se a API está em execução e tente novamente.">
+      <app-empty-state
+        icon="alert"
+        tone="error"
+        title="Não foi possível carregar os treinos"
+        text="Verifique se a API está em execução e tente novamente."
+      >
         <button class="btn" type="button" (click)="load()">Tentar novamente</button>
       </app-empty-state>
     }
     @default {
       @if (items().length === 0) {
-        <app-empty-state icon="clipboard" title="Nenhum treino cadastrado" text="Crie o primeiro treino e depois associe exercícios a ele.">
+        <app-empty-state
+          icon="clipboard"
+          title="Nenhum treino cadastrado"
+          text="Crie o primeiro treino e depois associe exercícios a ele."
+        >
           <button class="btn btn-primary" type="button" (click)="openCreate()">
             <app-icon name="plus" [size]="16" />
             Novo treino
           </button>
         </app-empty-state>
       } @else if (visible().length === 0) {
-        <app-empty-state icon="search" title="Nenhum resultado" text="Nenhum treino corresponde à busca." />
+        <app-empty-state
+          icon="search"
+          title="Nenhum resultado"
+          text="Nenhum treino corresponde à busca."
+        />
       } @else {
         <ul class="rows">
           @for (item of visible(); track item.ID) {
@@ -55,7 +68,12 @@
                       <app-icon name="pencil" [size]="18" />
                       Editar
                     </button>
-                    <button role="menuitem" type="button" class="danger" (click)="removing.set(item)">
+                    <button
+                      role="menuitem"
+                      type="button"
+                      class="danger"
+                      (click)="removing.set(item)"
+                    >
                       <app-icon name="trash" [size]="18" />
                       Excluir
                     </button>

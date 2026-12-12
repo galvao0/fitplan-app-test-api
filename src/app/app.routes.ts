@@ -10,30 +10,30 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         loadComponent: () =>
-          import('./pages/dashboard/dashboard.component').then((m) => m.DashboardComponent)
+          import('./pages/dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
       {
         path: 'workouts',
         loadComponent: () =>
           import('./pages/workouts/workout-list/workout-list.component').then(
-            (m) => m.WorkoutListComponent
-          )
+            (m) => m.WorkoutListComponent,
+          ),
       },
       {
         path: 'workouts/:id',
         loadComponent: () =>
           import('./pages/workouts/workout-details/workout-details.component').then(
-            (m) => m.WorkoutDetailsComponent
-          )
+            (m) => m.WorkoutDetailsComponent,
+          ),
       },
       {
         path: 'exercises',
         loadComponent: () =>
           import('./pages/exercises/exercise-list/exercise-list.component').then(
-            (m) => m.ExerciseListComponent
-          )
-      }
-    ]
+            (m) => m.ExerciseListComponent,
+          ),
+      },
+    ],
   },
-  { path: '**', redirectTo: 'dashboard' }
+  { path: '**', redirectTo: 'dashboard' },
 ];
